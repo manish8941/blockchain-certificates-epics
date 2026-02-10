@@ -1,28 +1,21 @@
-
 const expressSession = require('express-session');
-const connectMongo = require('connect-mongo');
-const config = require("./config");
-const mongoose = require("../database/mongoose");
 
-const mongoStore = connectMongo(expressSession);
+// DEMO MODE: MongoDB session store disabled
+// const connectMongo = require('connect-mongo');
+// const config = require("./config");
+// const mongoose = require("../database/mongoose");
 
 let expessSessionConfig = {
-    name: 'session_id', //This will need to be sent with all ajax cals to verify session/authenticate user.
-    secret: config.expressSessionSecret,
+    name: 'session_id',
+    secret: "demo-secret-key", // ✅ REQUIRED
     resave: false,
-    httpOnly: false,
     saveUninitialized: false,
-    cookie : {
-        maxAge:  86400000
-    },
-    store: new mongoStore({
-        mongooseConnection: mongoose.connection,
-        collection: "session"
-    })
+    cookie: {
+        maxAge: 86400000
+    }
+    // store: Mongo store disabled in demo mode
 };
 
 let sessionMiddleware = expressSession(expessSessionConfig);
 
-
-module.exports =  sessionMiddleware;
-//must come after mongoDB is loaded.
+module.exports = sessionMiddleware;

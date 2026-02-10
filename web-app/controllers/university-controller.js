@@ -1,6 +1,6 @@
 let universities = require('../database/models/universities');
-let fabricEnrollment  = require('../services/fabric/enrollment');
-let chaincode = require('../services/fabric/chaincode');
+//let fabricEnrollment  = require('../services/fabric/enrollment');
+//let chaincode = require('../services/fabric/chaincode');
 let logger = require("../services/logger");
 let universityService = require("../services/university-service");
 
@@ -11,7 +11,8 @@ let root = "university";
 
 async function postRegisterUniversity(req, res, next) {
     try {
-        let keys = await fabricEnrollment.registerUser(req.body.email);
+        //let keys = await fabricEnrollment.registerUser(req.body.email);
+        let keys = {publicKey: "DEMO_PUBLIC_KEY"};
         let location = req.body.location + `, ${req.body.country}`;
 
         let dbResponse = await universities.create({
@@ -23,8 +24,8 @@ async function postRegisterUniversity(req, res, next) {
             publicKey: keys.publicKey
         });
 
-        let result = await chaincode.invokeChaincode("registerUniversity",
-            [ req.body.name, keys.publicKey, location, req.body.description], false, req.body.email);
+        //let result = await chaincode.invokeChaincode("registerUniversity",
+            //[ req.body.name, keys.publicKey, location, req.body.description], false, req.body.email);
         logger.debug(`University Registered. Ledger profile: ${result}`);
 
         res.render("register-success", { title, root,

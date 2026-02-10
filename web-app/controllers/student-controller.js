@@ -1,6 +1,6 @@
 let students = require('../database/models/students');
-let fabricEnrollment  = require('../services/fabric/enrollment');
-let chaincode = require('../services/fabric/chaincode');
+//let fabricEnrollment  = require('../services/fabric/enrollment');
+//let chaincode = require('../services/fabric/chaincode');
 let logger = require("../services/logger");
 let studentService = require('../services/student-service');
 
