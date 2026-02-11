@@ -1,98 +1,130 @@
-let universities = require('../database/models/universities');
-//let fabricEnrollment  = require('../services/fabric/enrollment');
-//let chaincode = require('../services/fabric/chaincode');
-let logger = require("../services/logger");
-let universityService = require("../services/university-service");
+// REDESIGNED DEMO MODE UNIVERSITY CONTROLLER
 
+const crypto = require("crypto");
+const logger = require("../services/logger");
 
-let title = "University";
-let root = "university";
+const title = "University";
+const root = "university";
 
-
+// ================= REGISTER =================
 async function postRegisterUniversity(req, res, next) {
     try {
-        //let keys = await fabricEnrollment.registerUser(req.body.email);
-        let keys = {publicKey: "DEMO_PUBLIC_KEY"};
-        let location = req.body.location + `, ${req.body.country}`;
-
-        let dbResponse = await universities.create({
-            name : req.body.name,
-            email: req.body.email,
-            description: req.body.description,
-            location: location,
-            password: req.body.password,
-            publicKey: keys.publicKey
-        });
-
-        //let result = await chaincode.invokeChaincode("registerUniversity",
-            //[ req.body.name, keys.publicKey, location, req.body.description], false, req.body.email);
-        logger.debug(`University Registered. Ledger profile: ${result}`);
-
-        res.render("register-success", { title, root,
-            logInType: req.session.user_type || "none"});
-    }
-    catch (e) {
-        logger.error(e);
-        next(e);
-    }
-}
-
-async function postLoginUniversity (req,res,next) {
-    try {
-        let universityObject = await universities.validateByCredentials(req.body.email, req.body.password)
-        req.session.user_id = universityObject._id;
         req.session.user_type = "university";
-        req.session.email = universityObject.email;
-        req.session.name = universityObject.name;
+        req.session.email = req.body.email;
+        req.session.name = req.body.name;
 
-        return res.redirect("/university/issue")
+        if (!req.session.certificates) {
+            req.session.certificates = [];
+        }
+
+        logger.info("University registered (DEMO MODE)");
+
+        return res.render("register-success", {
+            title,
+            root,
+            logInType: req.session.user_type
+        });
     } catch (e) {
         logger.error(e);
         next(e);
     }
 }
 
-async function logOutAndRedirect (req, res, next) {
+// ================= LOGIN =================
+async function postLoginUniversity(req, res, next) {
+    try {
+        req.session.user_type = "university";
+        req.session.email = req.body.email;
+        req.session.name = "Demo University";
+
+        if (!req.session.certificates) {
+            req.session.certificates = [];
+        }
+
+        logger.info("University logged in (DEMO MODE)");
+
+        return res.redirect("/university/issue");
+    } catch (e) {
+        logger.error(e);
+        next(e);
+    }
+}
+
+// ================= ISSUE CERTIFICATE =================
+async function postIssueCertificate(req, res, next) {
+    try {
+        if (!req.session.certificates) {
+            req.session.certificates = [];
+        }
+
+        const certificateData = {
+            studentRegNo: req.body.studentRegNo,
+            studentName: req.body.studentName,
+            degree: req.body.degree,
+            cgpa: req.body.cgpa,
+            issueDate: req.body.issueDate,
+            universityName: req.session.name
+        };
+
+        // Generate certificateId (random unique ID)
+        const certificateId = crypto.randomBytes(8).toString("hex");
+
+        // Generate SHA-256 hash of certificate data
+        const hash = crypto
+            .createHash("sha256")
+            .update(JSON.stringify(certificateData))
+            .digest("hex");
+
+        const finalCertificate = {
+            certificateId,
+            ...certificateData,
+            hash,
+            immutable: true
+        };
+
+        req.session.certificates.push(finalCertificate);
+
+        logger.info("Certificate issued in DEMO MODE (session only)");
+
+        return res.render("issue-success", {
+            title,
+            root,
+            logInType: req.session.user_type
+        });
+    } catch (e) {
+        logger.error(e);
+        next(e);
+    }
+}
+
+// ================= DASHBOARD =================
+async function getDashboard(req, res, next) {
+    try {
+        const certData = req.session.certificates || [];
+
+        return res.render("dashboard-university", {
+            title,
+            root,
+            certData,
+            logInType: req.session.user_type
+        });
+    } catch (e) {
+        logger.error(e);
+        next(e);
+    }
+}
+
+async function logOutAndRedirect(req, res, next) {
     req.session.destroy(function () {
-        res.redirect('/');
+        res.redirect("/");
     });
 }
 
-async function postIssueCertificate(req,res,next) {
-    try {
-        let certData = {
-            studentEmail: req.body.studentEmail,
-            studentName: req.body.studentName,
-            universityName: req.session.name,
-            universityEmail: req.session.email,
-            major: req.body.major,
-            departmentName:  req.body.department,
-            cgpa: req.body.cgpa,
-            dateOfIssuing: req.body.date,
-        };
+module.exports = {
+    postRegisterUniversity,
+    postLoginUniversity,
+    postIssueCertificate,
+    getDashboard,
+    logOutAndRedirect
+};
 
-        let serviceResponse = await universityService.issueCertificate(certData);
-
-        if(serviceResponse) {
-            res.render("issue-success", { title, root,
-                logInType: req.session.user_type || "none"});
-        }
-
-    } catch (e) {
-        logger.error(e);
-        next(e);
-    }
-}
-
-async function getDashboard(req, res, next) {
-    try {
-        let certData = await universityService.getCertificateDataforDashboard(req.session.name, req.session.email);
-        res.render("dashboard-university", { title, root, certData,
-            logInType: req.session.user_type || "none"});
-
-    } catch (e) {
-        logger.error(e);
-        next(e);
-    }
-}
-module.exports = {postRegisterUniversity, postLoginUniversity, logOutAndRedirect, postIssueCertificate, getDashboard};

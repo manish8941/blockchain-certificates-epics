@@ -1,53 +1,322 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Blockchain Certificate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Verify blockchain certificate authenticity">
+    <title>Verify Certificate - Blockchain Certificates</title>
     <base href="/">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css" integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4" crossorigin="anonymous">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="stylesheets/style.css">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary-color: #10b981;
+            --accent-color: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .verify-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .verify-container {
+            width: 100%;
+            max-width: 600px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .verify-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: none;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 40px 30px 30px;
+            text-align: center;
+        }
+
+        .verify-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .verify-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .card-title {
+            color: white !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .card-body {
+            padding: 40px 30px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .info-box i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-label i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+
+        textarea.form-control {
+            min-height: 200px;
+            padding: 15px;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-verify {
+            height: 50px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-verify:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .example-section {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .example-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .example-title i {
+            margin-right: 8px;
+            color: var(--text-light);
+        }
+
+        .example-code {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            overflow-x: auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-title {
+                font-size: 1.75rem;
+            }
+
+            .card-body {
+                padding: 30px 20px;
+            }
+
+            .verify-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .verify-icon i {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
+    <%- include('partials/navbar-partial.ejs') %>
 
-<%- include('partials/navbar-partial.ejs') %>
+    <div class="verify-wrapper">
+        <div class="verify-container">
+            <div class="card verify-card">
+                <header class="card-header">
+                    <div class="verify-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="card-title">Verify Certificate</h4>
+                    <p class="card-subtitle">Check certificate authenticity on the blockchain</p>
+                </header>
+                
+                <article class="card-body">
+                    <div class="info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <p>
+                            <strong>How it works:</strong> Paste the proof object you received from the certificate holder below. 
+                            We'll verify it against the blockchain to confirm its authenticity.
+                        </p>
+                    </div>
 
-
-<div class="row justify-content-center form-all">
-    <div class="col-md-5">
-        <div class="card">
-            <header class="card-header">
-                <h4 class="card-title mt-2">Verify Certificate Authenticity</h4>
-            </header>
-            <article class="card-body">
-
-                <form action="/verify" method="POST" >
-                    <div class="form-row">
-                        <div class="col form-group">
-                            <label for="proofTextArea">Enter Proof Object Here</label>
-                            <textarea name="proofObject" class="form-control" id="proofTextArea" rows="3"></textarea>
+                    <form action="/verify" method="POST">
+                        <div class="form-group">
+                            <label class="form-label" for="proofTextArea">
+                                <i class="fas fa-code"></i> Proof Object (JSON)
+                            </label>
+                            <textarea 
+                                name="proofObject" 
+                                class="form-control" 
+                                id="proofTextArea" 
+                                rows="8"
+                                placeholder='Paste the proof object here. Example:
+{
+  "certUUID": "abc123...",
+  "proof": {...},
+  "data": {...}
+}'
+                                required
+                            ></textarea>
                         </div>
-                    </div> <!-- form-row end.// -->
 
-                    <div class="form-group">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success btn-block btn-verify">
+                                <i class="fas fa-check-circle"></i> Verify Certificate
+                            </button>
+                        </div>
+                    </form>
 
-                        <button type="submit" class="btn btn-primary btn-block "> Verify  </button>
-                    </div> <!-- form-group// -->
-                </form>
-            </article> <!-- card-body end .// -->
+                    <div class="example-section">
+                        <div class="example-title">
+                            <i class="fas fa-lightbulb"></i> Example Proof Format
+                        </div>
+                        <div class="example-code">
+{<br>
+&nbsp;&nbsp;"certUUID": "certificate-unique-id",<br>
+&nbsp;&nbsp;"proof": { ... },<br>
+&nbsp;&nbsp;"revealed": { ... }<br>
+}
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
 
-        </div> <!-- card.// -->
-    </div> <!-- col.//-->
-
-</div> <!-- row.//-->
-
-
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
+    <script src="/js/register.js"></script>
 </body>
 
 </html>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
-<script src="/js/register.js"></script>

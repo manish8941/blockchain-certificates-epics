@@ -32,37 +32,34 @@
                 <form action="/university/issue" method="POST">
                     <div class="form-row">
                         <div class="col form-group">
-                            <userName>Student Name </userName>
-                            <input name="studentName" required type="text" class="form-control" placeholder="">
+                            <userName>Student Registration Number</userName>
+                            <input name="studentRegNo" required type="text" class="form-control" placeholder="">
                         </div> <!-- form-group end.// -->
                         <div class="col form-group">
-                            <userName>Email</userName>
-                            <input name="studentEmail" required type="email" class="form-control" placeholder=" ">
+                            <userName>Student Name</userName>
+                            <input name="studentName" required type="text" class="form-control" placeholder="">
                         </div> <!-- form-group end.// -->
                     </div> <!-- form-row end.// -->
                     <div class="form-group">
                         <div class="form-row">
                             <div class="col form-group">
-                                <userName>Major</userName>
-                                <input name="major" required type="text" class="form-control" placeholder="">
+                                <userName>Degree</userName>
+                                <input name="degree" required type="text" class="form-control" placeholder="">
                             </div> <!-- form-group end.// -->
                             <div class="col form-group">
                                 <userName>CGPA</userName>
                                 <input name="cgpa" required type="number" class="form-control" step="0.01" min="0" max="4">
                             </div> <!-- form-group end.// -->
                         </div> <!-- form-group end.// -->
-                        <!-- form-group end.// -->
                         <div class="form-row">
                             <div class="form-group col-md-6">
-                                <userName>Department Name</userName>
-                                <input name="department" required type="text" class="form-control">
+                                <userName>Date of Issue</userName>
+                                <input name="issueDate" required type="date" class="form-control">
                             </div> <!-- form-group end.// -->
                             <div class="form-group col-md-6">
-                                <userName>Date of Issue</userName>
-                                <input name="date" required type="date" class="form-control">
-                            </div> <!-- form-group end.// -->
+                            </div>
                         </div> <!-- form-row.// -->
-                        <button type="submit" class="btn btn-primary btn-block"> Issue </button>
+                        <button type="submit" class="btn btn-primary btn-block"> Issue Certificate </button>
                     </div> <!-- form-group// -->
                 </form>
             </article> <!-- card-body end .// -->

@@ -1,78 +1,396 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Blockchain Certificate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="University dashboard for blockchain certificate management">
+    <title>University Dashboard - Blockchain Certificates</title>
     <base href="/">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css" integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4" crossorigin="anonymous">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="stylesheets/style.css">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary-color: #10b981;
+            --accent-color: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 0;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .dashboard-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .dashboard-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .certificates-container {
+            padding-bottom: 60px;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stats-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .no-certificates {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .no-certificates i {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .no-certificates h3 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .no-certificates p {
+            color: var(--text-light);
+        }
+
+        /* Certificate Card */
+        .cert-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-light);
+        }
+
+        .cert-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .cert-badge {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cert-badge i {
+            font-size: 1.8rem;
+        }
+
+        .cert-student-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0;
+        }
+
+        .cert-student-email {
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .cert-body {
+            padding: 30px;
+        }
+
+        .cert-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .cert-info-item {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .cert-info-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .cert-info-value {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .cert-hash-section {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .cert-uuid-section {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .cert-section-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .cert-section-label i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        .cert-hash,
+        .cert-uuid {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            word-break: break-all;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #10b981;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .verified-badge i {
+            margin-right: 6px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-title {
+                font-size: 2rem;
+            }
+
+            .cert-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-student-name {
+                font-size: 1.25rem;
+            }
+
+            .stats-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
-<%- include('partials/navbar-partial.ejs') %>
+<body>
+    <%- include('partials/navbar-partial.ejs') %>
 
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <h1 class="dashboard-title">
+                <i class="fas fa-university"></i> Issued Certificates
+            </h1>
+            <p class="dashboard-subtitle">
+                View and manage certificates issued to students
+            </p>
+        </div>
+    </div>
 
-<!--// Major-->
-<!--// CGPA-->
-<!--// Date of Issue-->
-<!--// Name of student-->
-<!--// Email of student-->
-<!--//-->
-
-<div class="container justify-content-center"  >
-
-
-    <% for(var i=0; i < certData.length; i++) { %>
-        <div class="row cert-container card">
-            <div class="col-sm-12 card-body ">
-                <div class="row text-center upper-row">
-                    <div class="col-sm-4 orange"> <strong>Name <br></strong> <%= certData[i].studentName %> </div>
-                    <div class="col-sm-4 orange"><strong>Email <br></strong> <%= certData[i].studentEmail %></div>
-                    <div class="col-sm-4 orange"><strong>CGPA <br></strong><%= certData[i].cgpa %></div>
-                </div>
-                <div class="row text-center middle-row">
-                    <div class="col-sm-4 orange"> <strong>Dept<br></strong> <%= certData[i].departmentName %></div>
-                    <div class="col-sm-4 orange"><strong>Date Of Issue<br></strong> <%= certData[i].dateOfIssuing %> </div>
-                    <div class="col-sm-4 orange"><strong>Major <br></strong><%= certData[i].major %></div>
-                </div>
-                <div class="row text-center bottom-row">
-                    <div class="col-sm-4 orange"> <strong>Certificate UUID <br></strong> <%= certData[i].certUUID %></div>
-                    <div class="col-sm-8 orange"><strong>Certificate Hash<br></strong> <%= certData[i].hash %> </div>
+    <!-- Certificates Container -->
+    <div class="container certificates-container">
+        <!-- Statistics Section -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="stats-card">
+                    <div class="stats-number"><%= certData.length %></div>
+                    <div class="stats-label">
+                        <i class="fas fa-certificate"></i> Total Certificates Issued
+                    </div>
                 </div>
             </div>
         </div>
-    <% } %>
 
+        <!-- Certificates List -->
+        <% if (certData.length === 0) { %>
+            <div class="no-certificates">
+                <i class="fas fa-inbox"></i>
+                <h3>No Certificates Issued</h3>
+                <p>You haven't issued any certificates yet. Start by issuing your first certificate to a student.</p>
+            </div>
+        <% } else { %>
+            <% for(var i=0; i < certData.length; i++) { %>
+                <div class="cert-card">
+                    <!-- Certificate Header -->
+                    <div class="cert-header">
+                        <div class="cert-badge">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h2 class="cert-student-name"><%= certData[i].studentName %></h2>
+                        <p class="cert-student-email">
+                            <i class="fas fa-envelope"></i> <%= certData[i].studentEmail %>
+                        </p>
+                    </div>
 
+                    <!-- Certificate Body -->
+                    <div class="cert-body">
+                        <!-- Info Grid -->
+                        <div class="cert-info-grid">
+                            <div class="cert-info-item">
+                                <div class="cert-info-label">Registration Number</div>
+                                <div class="cert-info-value"><%= certData[i].studentRegNo %></div>
+                            </div>
+                            
+                            <div class="cert-info-item">
+                                <div class="cert-info-label">Degree</div>
+                                <div class="cert-info-value"><%= certData[i].degree %></div>
+                            </div>
+                            
+                            <div class="cert-info-item">
+                                <div class="cert-info-label">CGPA</div>
+                                <div class="cert-info-value"><%= certData[i].cgpa %></div>
+                            </div>
+                            
+                            <div class="cert-info-item">
+                                <div class="cert-info-label">Date of Issue</div>
+                                <div class="cert-info-value"><%= certData[i].issueDate %></div>
+                            </div>
+                        </div>
 
-    <!--    <div class="row cert-container card">-->
-    <!--        <div class="col-sm-12 card-body ">-->
-    <!--            <div class="row text-center upper-row">-->
-    <!--                <div class="col-sm-4 orange"> <strong>Name <br></strong> Tasin Ishmam </div>-->
-    <!--                <div class="col-sm-4 orange"><strong>Email <br></strong> tasinishmam@gmail.com </div>-->
-    <!--                <div class="col-sm-4 orange"><strong>CGPA <br></strong> 3.89</div>-->
-    <!--            </div>-->
-    <!--            <div class="row text-center middle-row">-->
-    <!--                <div class="col-sm-4 orange"> <strong>Dept<br></strong> Electrical Engineering</div>-->
-    <!--                <div class="col-sm-4 orange"><strong>Date Of Issue<br></strong> 5-07-2020 </div>-->
-    <!--                <div class="col-sm-4 orange"><strong>Major <br></strong> Computer Science & Engineering</div>-->
-    <!--            </div>-->
-    <!--            <div class="row text-center bottom-row">-->
-    <!--                <div class="col-sm-4 orange"> <strong>Certificate UUID <br></strong> 4d6b9b114db1380bb8b7f035a2982</div>-->
-    <!--                <div class="col-sm-8 orange"><strong>Certificate Hash<br></strong> baadcdecdc3fd9c613d529ffa2982ed8a901943e66bc28934607804a09b68982 </div>-->
-    <!--            </div>-->
-    <!--        </div>-->
-    <!--    </div>-->
+                        <!-- Certificate ID Section -->
+                        <div class="cert-uuid-section">
+                            <div class="cert-section-label">
+                                <i class="fas fa-fingerprint"></i> Certificate ID
+                            </div>
+                            <div class="cert-uuid"><%= certData[i].certificateId %></div>
+                        </div>
 
-</div>
+                        <!-- Hash Section -->
+                        <div class="cert-hash-section">
+                            <div class="cert-section-label">
+                                <i class="fas fa-shield-alt"></i> Certificate Hash (SHA-256)
+                            </div>
+                            <div class="cert-hash"><%= certData[i].hash %></div>
+                        </div>
 
+                        <!-- Verified Badge -->
+                        <div class="text-center">
+                            <div class="verified-badge">
+                                <i class="fas fa-check-circle"></i> Immutable: <%= certData[i].immutable ? 'true' : 'false' %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        <% } %>
+    </div>
 
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
+    <script src="/js/register.js"></script>
 </body>
 
 </html>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
-<script src="/js/register.js"></script>

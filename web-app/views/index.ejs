@@ -1,56 +1,561 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
-  <title>Blockchain Certificates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Educational certificate management platform using Hyperledger Fabric blockchain technology">
+  <meta name="keywords" content="blockchain, certificates, education, hyperledger fabric, verification">
+  <meta name="author" content="Blockchain Certificates">
+  
+  <title>Blockchain Certificates - Secure Digital Credentials</title>
   <base href="/">
+  
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css" integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4" crossorigin="anonymous">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="stylesheets/style.css">
+  
   <style>
+    /* Modern CSS Variables for Theme */
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #3b82f6;
+      --secondary-color: #10b981;
+      --accent-color: #8b5cf6;
+      --text-dark: #1f2937;
+      --text-light: #6b7280;
+      --bg-light: #f9fafb;
+      --bg-white: #ffffff;
+      --border-color: #e5e7eb;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     html {
-      font-size: 20px;
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background-color: var(--bg-light);
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0 60px;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+      animation: fadeInUp 0.8s ease-out 0.2s backwards;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+      animation: fadeInUp 0.8s ease-out 0.4s backwards;
+    }
+
+    .hero-description strong {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .btn-hero {
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      border: none;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 0.8s ease-out 0.6s backwards;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-verify {
+      background: white;
+      color: #667eea;
+    }
+
+    .btn-verify:hover {
+      background: #f9fafb;
+      color: #667eea;
+    }
+
+    /* Features Section */
+    .features-section {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 60px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* User Type Cards */
+    .user-cards-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+
+    .user-card {
+      background: white;
+      border-radius: 20px;
+      padding: 50px 40px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .user-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .user-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary-light);
+    }
+
+    .user-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .user-card-icon {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .user-card:hover .user-card-icon {
+      transform: rotateY(360deg);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    .user-card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .user-card-description {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .user-card-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-card {
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary-color);
+      min-width: 140px;
+    }
+
+    .btn-card-primary {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .btn-card-primary:hover {
+      background: var(--primary-dark);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-card-outline {
+      background: transparent;
+      color: var(--primary-color);
+    }
+
+    .btn-card-outline:hover {
+      background: var(--primary-color);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Feature Highlights */
+    .feature-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 30px 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .feature-text {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .user-card {
+        padding: 40px 30px;
+        margin-bottom: 30px;
+      }
+
+      .user-card-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+      }
+
+      .user-card-title {
+        font-size: 1.75rem;
+      }
+
+      .btn-hero {
+        padding: 14px 30px;
+        font-size: 1rem;
+      }
+
+      .feature-highlights {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .user-card-actions {
+        flex-direction: column;
+      }
+
+      .btn-card {
+        width: 100%;
+      }
+    }
+
+    /* Accessibility improvements */
+    .btn:focus,
+    .btn-hero:focus,
+    .btn-card:focus {
+      outline: 3px solid rgba(37, 99, 235, 0.5);
+      outline-offset: 2px;
+    }
+
+    /* Smooth transitions */
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
   </style>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css" integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4" crossorigin="anonymous">
-  <link rel="stylesheet" href="stylesheets/style.css">
 </head>
 
-
 <body>
- <%- include('partials/navbar-partial.ejs') %>
-<div class="jumbotron  d-flex align-items-center">
-    <div class="container text-center">
-      <h1>University Certificates on Blockchain</h1>
-      <h4></h4>
-      <p>This web application demonstrates educational certificate management platform using <strong>Hyperledger Fabric</strong> & <strong>Nodejs</strong></p>
-      <p><a class="btn btn-primary btn-md" href="/verify" role="button">Verify Certificates &raquo;</a></p>
-    </div>
-  </div>
+  <!-- Navigation Bar -->
+  <%- include('partials/navbar-partial.ejs') %>
 
-  <div id="jumbotron-index" class="container marketing">
-
-    <div class="row">
-      <div class="col-lg-6 text-center">
-        <h2>Students</h2>
-        <p>Students can use our platform to manage and share their certificates.</p>
-        <p><a class="btn btn-primary" href="/student/login" role="button">Sign In &raquo;</a>
-          <a class="btn btn-primary" href="/student/register" role="button">Register &raquo;</a></p>
-      </div>
-      <div class="col-lg-6 text-center">
-        <h2>Universities</h2>
-        <p>Universities can use our platform to issue certificates to their students</p>
-        <p><a class="btn btn-primary" href="/university/login" role="button">Sign In &raquo;</a>
-          <a class="btn btn-primary" href="/university/register" role="button">Register &raquo;</a></p>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">University Certificates on Blockchain</h1>
+        <p class="hero-subtitle">Secure, Verifiable, and Tamper-Proof Digital Credentials</p>
+        <p class="hero-description">
+          This web application demonstrates an educational certificate management platform using 
+          <strong>Hyperledger Fabric</strong> & <strong>Node.js</strong>
+        </p>
+        <a class="btn btn-hero btn-verify" href="/verify" role="button">
+          <i class="fas fa-shield-alt"></i> Verify Certificates
+        </a>
       </div>
     </div>
-  </div>
+  </section>
 
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">Why Blockchain Certificates?</h2>
+      <p class="section-subtitle">
+        Leverage the power of blockchain technology for secure and transparent credential management
+      </p>
+      
+      <div class="feature-highlights">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3 class="feature-title">Tamper-Proof</h3>
+          <p class="feature-text">
+            Certificates stored on blockchain cannot be altered or forged, ensuring authenticity
+          </p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3 class="feature-title">Instant Verification</h3>
+          <p class="feature-text">
+            Verify credentials in seconds without contacting the issuing institution
+          </p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3 class="feature-title">Global Access</h3>
+          <p class="feature-text">
+            Access and share your certificates from anywhere in the world, anytime
+          </p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <h3 class="feature-title">Privacy Control</h3>
+          <p class="feature-text">
+            You control who can view and verify your educational credentials
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- User Type Cards Section -->
+  <section class="user-cards-section">
+    <div class="container">
+      <h2 class="section-title">Get Started</h2>
+      <p class="section-subtitle">
+        Choose your role to access the platform
+      </p>
+      
+      <div class="row">
+        <!-- Students Card -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="user-card">
+            <div class="user-card-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <h2 class="user-card-title">Students</h2>
+            <p class="user-card-description">
+              Access, manage, and share your blockchain-verified certificates with employers and institutions worldwide
+            </p>
+            <div class="user-card-actions">
+              <a class="btn btn-card btn-card-primary" href="/student/login" role="button">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+              </a>
+              <a class="btn btn-card btn-card-outline" href="/student/register" role="button">
+                <i class="fas fa-user-plus"></i> Register
+              </a>
+            </div>
+          </div>
+        </div>
 
+        <!-- Universities Card -->
+        <div class="col-lg-6">
+          <div class="user-card">
+            <div class="user-card-icon">
+              <i class="fas fa-university"></i>
+            </div>
+            <h2 class="user-card-title">Universities</h2>
+            <p class="user-card-description">
+              Issue tamper-proof digital certificates to students and streamline your credential verification process
+            </p>
+            <div class="user-card-actions">
+              <a class="btn btn-card btn-card-primary" href="/university/login" role="button">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+              </a>
+              <a class="btn btn-card btn-card-outline" href="/university/register" role="button">
+                <i class="fas fa-building"></i> Register
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
 </body>
 
 </html>
-
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>

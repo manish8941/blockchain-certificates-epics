@@ -1,56 +1,303 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Blockchain Certificate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="University login for blockchain certificate management">
+    <title>University Login - Blockchain Certificates</title>
     <base href="/">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css" integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4" crossorigin="anonymous">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="stylesheets/style.css">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary-color: #10b981;
+            --accent-color: #8b5cf6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 480px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: none;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 40px 30px 30px;
+            text-align: center;
+        }
+
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .card-title {
+            color: white !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .card-body {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .input-group-custom {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            z-index: 10;
+        }
+
+        .form-control {
+            height: 50px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding-left: 45px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-login {
+            height: 50px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .register-link {
+            background: #f9fafb;
+            border: none;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .register-link a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .register-link a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .card-title {
+                font-size: 1.75rem;
+            }
+
+            .card-body {
+                padding: 30px 20px;
+            }
+
+            .login-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .login-icon i {
+                font-size: 2rem;
+            }
+        }
+
+        /* Accessibility */
+        .form-control:focus {
+            outline: none;
+        }
+
+        .btn-login:focus {
+            outline: 3px solid rgba(37, 99, 235, 0.5);
+            outline-offset: 2px;
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
+    <%- include('partials/navbar-partial.ejs') %>
 
-<%- include('partials/navbar-partial.ejs') %>
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="card login-card">
+                <header class="card-header">
+                    <div class="login-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h4 class="card-title">University Login</h4>
+                    <p class="card-subtitle">Manage and issue certificates</p>
+                </header>
+                
+                <article class="card-body">
+                    <form action="/university/login/submit" method="POST">
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <div class="input-group-custom">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input 
+                                    name="email" 
+                                    id="email"
+                                    required 
+                                    type="email" 
+                                    class="form-control" 
+                                    placeholder="Enter university email"
+                                    autocomplete="email"
+                                >
+                            </div>
+                        </div>
 
+                        <div class="form-group">
+                            <label class="form-label" for="password">Password</label>
+                            <div class="input-group-custom">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input 
+                                    name="password" 
+                                    id="password"
+                                    required 
+                                    class="form-control" 
+                                    type="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                >
+                            </div>
+                        </div>
 
-<div class="row justify-content-center form-all">
-    <div class="col-md-5">
-        <div class="card">
-            <header class="card-header">
-                <h4 class="card-title mt-2">University Login</h4>
-            </header>
-            <article class="card-body">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-block btn-login">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </div>
+                    </form>
+                </article>
+                
+                <div class="register-link">
+                    Don't have an account? <a href="/university/register">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                <form action="/university/login/submit" method="POST" >
-                    <div class="form-row">
-                                          <div class="col form-group">
-                            <userName>Email</userName>
-                            <input name="email" required type="email" class="form-control" placeholder=" ">
-                        </div> <!-- form-group end.// -->
-                    </div> <!-- form-row end.// -->
-
-                    <div class="form-group">
-                        <userName>Password</userName>
-                        <input name="password" required class="form-control" type="password">
-                    </div> <!-- form-group end.// -->
-                    <div class="form-group">
-                        <button type="submit" class="btn btn-primary btn-block"> Login  </button>
-                    </div> <!-- form-group// -->
-                </form>
-            </article> <!-- card-body end .// -->
-            <div class="border-top card-body text-center">Don't have an account? <a href="/university/register">Register</a></div>
-        </div> <!-- card.// -->
-    </div> <!-- col.//-->
-
-</div> <!-- row.//-->
-
-
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
+    <script src="/js/register.js"></script>
 </body>
 
 </html>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
-<script src="/js/register.js"></script>

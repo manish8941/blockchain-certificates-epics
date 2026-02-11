@@ -1,69 +1,82 @@
-let students = require('../database/models/students');
-//let fabricEnrollment  = require('../services/fabric/enrollment');
-//let chaincode = require('../services/fabric/chaincode');
-let logger = require("../services/logger");
-let studentService = require('../services/student-service');
+// REDESIGNED DEMO MODE STUDENT CONTROLLER
 
-let title = "Student Dashboard";
-let root = "student";
+const logger = require("../services/logger");
 
+const title = "Student";
+const root = "student";
 
+// ================= REGISTER =================
 async function postRegisterStudent(req, res, next) {
     try {
-        let keys = await fabricEnrollment.registerUser(req.body.email);
+        const registrationNumber = req.body.registrationNumber;
+        const name = req.body.name;
 
-        let dbResponse = await students.create({
-            name : req.body.name,
-            email: req.body.email,
-            password: req.body.password,
-            publicKey: keys.publicKey
-        });
-
-
-        res.render("register-success", { title, root,
-            logInType: req.session.user_type || "none"});
-    }
-    catch (e) {
-        logger.error(e);
-        next(e);
-    }
-}
-
-async function logOutAndRedirect (req, res, next) {
-    req.session.destroy(function () {
-        res.redirect('/');
-    });
-};
-
-
-async function postLoginStudent (req,res,next) {
-    try {
-        let studentObject = await students.validateByCredentials(req.body.email, req.body.password)
-
-        req.session.user_id = studentObject._id;
         req.session.user_type = "student";
-        req.session.email = studentObject.email;
-        req.session.name = studentObject.name;
-        req.session.publicKey = studentObject.publicKey;
+        req.session.studentRegNo = registrationNumber;
+        req.session.name = name;
 
-        return res.redirect("/student/dashboard")
+        logger.info("Student registered (DEMO MODE)");
+
+        return res.render("register-success", {
+            title,
+            root,
+            logInType: req.session.user_type
+        });
     } catch (e) {
         logger.error(e);
         next(e);
     }
 }
 
+// ================= LOGIN =================
+async function postLoginStudent(req, res, next) {
+    try {
+        const registrationNumber = req.body.registrationNumber;
 
+        req.session.user_type = "student";
+        req.session.studentRegNo = registrationNumber;
+
+        logger.info("Student logged in using Registration Number");
+
+        return res.redirect("/student/dashboard");
+    } catch (e) {
+        logger.error(e);
+        next(e);
+    }
+}
+
+// ================= DASHBOARD =================
 async function getDashboard(req, res, next) {
     try {
-        let certData = await studentService.getCertificateDataforDashboard(req.session.publicKey, req.session.email);
-        res.render("dashboard-student", { title, root, certData,
-            logInType: req.session.user_type || "none"});
+        const allCertificates = req.session.certificates || [];
 
+        const certData = allCertificates.filter(
+            (cert) => cert.studentRegNo === req.session.studentRegNo
+        );
+
+        return res.render("dashboard-student", {
+            title,
+            root,
+            certData,
+            logInType: req.session.user_type
+        });
     } catch (e) {
         logger.error(e);
         next(e);
     }
 }
 
-module.exports = {postRegisterStudent, postLoginStudent, logOutAndRedirect, getDashboard};
+// ================= LOGOUT =================
+async function logOutAndRedirect(req, res, next) {
+    req.session.destroy(function () {
+        res.redirect("/");
+    });
+}
+
+module.exports = {
+    postRegisterStudent,
+    postLoginStudent,
+    getDashboard,
+    logOutAndRedirect
+};
+
